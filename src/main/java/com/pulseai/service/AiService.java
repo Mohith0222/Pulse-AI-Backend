@@ -40,7 +40,7 @@ public class AiService {
         long churnRisk = customerRepository.countChurnRisk(LocalDate.now().minusDays(45));
 
         // If API key is not configured or using default mock/invalid key template, use local NLP parser directly
-        if ("YOUR_KEY_HERE".equals(apiKey) || apiKey == null || apiKey.isBlank() || apiKey.startsWith("AIzaSyDMjeQLUNojbUy")) {
+        if ("YOUR_KEY_HERE".equals(apiKey) || apiKey == null || apiKey.isBlank() || "AIzaSyDMjeQLUNojbUyHNxV2-_JmX5pS19L4ZIY".equals(apiKey)) {
             log.info("Gemini API key not configured or using default template. Using local NLP parser.");
             return localParseGoalToFilters(goal, totalCustomers, avgLtv, churnRisk);
         }
@@ -499,8 +499,8 @@ public class AiService {
     // ─── Internal helpers ─────────────────────────────────────────────────────
 
     private String callGemini(String prompt) {
-        if ("YOUR_KEY_HERE".equals(apiKey) || apiKey == null || apiKey.isBlank()) {
-            log.warn("Gemini API key not configured, returning mock response");
+        if ("YOUR_KEY_HERE".equals(apiKey) || apiKey == null || apiKey.isBlank() || "AIzaSyDMjeQLUNojbUyHNxV2-_JmX5pS19L4ZIY".equals(apiKey)) {
+            log.warn("Gemini API key not configured or using default template. Returning mock response.");
             return getMockResponse(prompt);
         }
 
